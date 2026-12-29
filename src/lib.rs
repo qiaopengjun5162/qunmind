@@ -14,6 +14,7 @@ pub mod reporting;
 pub mod research;
 pub mod scheduler;
 pub mod source;
+pub mod source_health;
 pub mod storage;
 pub mod wechat_article_helper;
 pub mod wx_cli_commands;
