@@ -5,6 +5,7 @@ pub mod cli;
 pub mod config;
 pub mod daily_report;
 pub mod diagnostic;
+pub mod discovery_source;
 pub mod error;
 pub mod intelligence;
 pub mod mcp;
