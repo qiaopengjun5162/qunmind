@@ -92,7 +92,10 @@ pub fn resolve_drop(samples: &[u32], recheck: Recheck) -> Option<SourceHealth> {
 /// 骤降未复检、规则失效、抓取失败、基线未建立都不得入，
 /// 防基线被污染后警告自愈消失。
 pub fn may_enter_baseline(health: SourceHealth) -> bool {
-    matches!(health, SourceHealth::Healthy | SourceHealth::QuietDayConfirmed)
+    matches!(
+        health,
+        SourceHealth::Healthy | SourceHealth::QuietDayConfirmed
+    )
 }
 
 /// 聚合结论可否写「今天确实没条目」。

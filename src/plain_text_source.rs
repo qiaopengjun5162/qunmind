@@ -66,10 +66,7 @@ fn normalize(content: &str) -> String {
 }
 
 fn lines_of(content: &str) -> Vec<String> {
-    normalize(content)
-        .lines()
-        .map(str::to_string)
-        .collect()
+    normalize(content).lines().map(str::to_string).collect()
 }
 
 /// diff 结果：只含变化行。
