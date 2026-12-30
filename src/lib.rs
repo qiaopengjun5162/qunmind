@@ -18,6 +18,7 @@ pub mod scheduler;
 pub mod source;
 pub mod source_health;
 pub mod storage;
+pub mod story_cluster;
 pub mod wechat_article_helper;
 pub mod wx_cli_commands;
 pub mod wx_cli_runtime;
