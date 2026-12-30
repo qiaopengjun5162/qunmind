@@ -305,6 +305,32 @@ pub struct PublicSourcesConfig {
     #[serde(default = "default_web3_media_timeout_secs")]
     pub web3_media_timeout_secs: u64,
     #[serde(default)]
+    pub news6551_enabled: bool,
+    #[serde(default = "default_news6551_base_url")]
+    pub news6551_base_url: String,
+    #[serde(default = "default_news6551_categories")]
+    pub news6551_categories: Vec<String>,
+    #[serde(default = "default_news6551_max_items")]
+    pub news6551_max_items: usize,
+    #[serde(default = "default_news6551_timeout_secs")]
+    pub news6551_timeout_secs: u64,
+    #[serde(default)]
+    pub xairouter_enabled: bool,
+    #[serde(default = "default_xairouter_url")]
+    pub xairouter_url: String,
+    #[serde(default = "default_xairouter_max_items")]
+    pub xairouter_max_items: usize,
+    #[serde(default = "default_xairouter_timeout_secs")]
+    pub xairouter_timeout_secs: u64,
+    /// X 推文桥：读取由 scripts/fetch_x_tweets.py 经 fxtwitter/vxtwitter 镜像抓回的本地 JSON，
+    /// 把用户指定关注的 X 账号推文纳入日报素材。默认关闭。
+    #[serde(default)]
+    pub x_bridge_enabled: bool,
+    #[serde(default = "default_x_bridge_file")]
+    pub x_bridge_file: String,
+    #[serde(default = "default_x_bridge_max_items")]
+    pub x_bridge_max_items: usize,
+    #[serde(default)]
     pub manual_items: Vec<ManualPublicSourceItem>,
 }
 
@@ -655,6 +681,48 @@ fn default_web3_media_timeout_secs() -> u64 {
     15
 }
 
+fn default_news6551_base_url() -> String {
+    "https://ai.6551.io".to_string()
+}
+
+fn default_news6551_categories() -> Vec<String> {
+    vec![
+        "web3/defi".to_string(),
+        "web3/regulation".to_string(),
+        "web3/meme".to_string(),
+        "ai/models".to_string(),
+        "ai/crypto_ai".to_string(),
+    ]
+}
+
+fn default_news6551_max_items() -> usize {
+    10
+}
+
+fn default_news6551_timeout_secs() -> u64 {
+    15
+}
+
+fn default_xairouter_url() -> String {
+    "https://news.xairouter.com/feed.xml".to_string()
+}
+
+fn default_xairouter_max_items() -> usize {
+    12
+}
+
+fn default_xairouter_timeout_secs() -> u64 {
+    15
+}
+
+fn default_x_bridge_file() -> String {
+    "data/x_tweets.json".to_string()
+}
+
+fn default_x_bridge_max_items() -> usize {
+    10
+}
+
 fn default_bot_context_messages() -> usize {
     8
 }
@@ -796,6 +864,18 @@ impl Default for PublicSourcesConfig {
             web3_media_urls: default_web3_media_urls(),
             web3_media_max_items: default_web3_media_max_items(),
             web3_media_timeout_secs: default_web3_media_timeout_secs(),
+            news6551_enabled: false,
+            news6551_base_url: default_news6551_base_url(),
+            news6551_categories: default_news6551_categories(),
+            news6551_max_items: default_news6551_max_items(),
+            news6551_timeout_secs: default_news6551_timeout_secs(),
+            xairouter_enabled: false,
+            xairouter_url: default_xairouter_url(),
+            xairouter_max_items: default_xairouter_max_items(),
+            xairouter_timeout_secs: default_xairouter_timeout_secs(),
+            x_bridge_enabled: false,
+            x_bridge_file: default_x_bridge_file(),
+            x_bridge_max_items: default_x_bridge_max_items(),
             manual_items: Vec::new(),
         }
     }
