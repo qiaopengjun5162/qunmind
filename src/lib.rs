@@ -10,6 +10,7 @@ pub mod error;
 pub mod intelligence;
 pub mod mcp;
 pub mod network_diagnostic;
+pub mod plain_text_source;
 pub mod publisher;
 pub mod reporting;
 pub mod research;
