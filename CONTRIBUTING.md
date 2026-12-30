@@ -12,6 +12,15 @@ just test
 
 Use `cargo nextest`, not `cargo test`, for project test runs.
 
+Install the shared pre-commit formatting hook once per clone
+(`hk.pkl` references qiaopengjun5162/shared-hooks; it formats only
+staged files and preserves unstaged work):
+
+```bash
+mise install   # provides hk, see mise.toml
+hk install
+```
+
 When a change touches PostgreSQL behavior, run the ignored integration test with
 a disposable database:
 

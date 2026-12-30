@@ -1,11 +1,9 @@
+# Rust formatting is handled by hk via hk.pkl (shared-hooks): it fixes
+# staged files before commit instead of only checking the whole tree.
+# Do not re-add a cargo-fmt check here; one formatter, one place.
 repos:
   - repo: local
     hooks:
-      - id: cargo-fmt
-        name: cargo fmt
-        entry: cargo fmt --all -- --check
-        language: system
-        pass_filenames: false
       - id: taplo-fmt
         name: taplo fmt
         entry: taplo fmt --check --option reorder_keys=true Cargo.toml config.example.toml
